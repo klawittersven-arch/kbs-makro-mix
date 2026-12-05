@@ -93,7 +93,7 @@ export function reiheEingabe(el, o) {
         aktiv, zeigen: o.zeigen, gewaehlt, geordnet: o.geordnet,
         lueckeInhalt: g => g === gewaehlt ? lmKarte(o.neu, { cls: 'geist' }) : '',
       })}</div>
-      <div class="abgabe ${o.zweifel ? 'mitzweifel' : ''}"><button class="big-btn" id="btnEin" ${gewaehlt < 0 || !aktiv ? 'disabled' : ''}>${gewaehlt < 0 ? 'Tippe auf eine Lücke' : esc(o.knopf || 'Hier einordnen ✓')}</button>${o.zweifel ? `<button class="ghost-btn zweifel" id="btnZweifel" ${aktiv ? '' : 'disabled'}>Ich zweifle!</button>` : ''}</div>
+      <div class="abgabe ${o.zweifel ? 'mitzweifel' : ''}"><button class="big-btn" id="btnEin" ${gewaehlt < 0 || !aktiv ? 'disabled' : ''}>${gewaehlt < 0 ? 'Auf eine Lücke tippen' : esc(o.knopf || 'Hier einordnen ✓')}</button>${o.zweifel ? `<button class="ghost-btn zweifel" id="btnZweifel" ${aktiv ? '' : 'disabled'}>Ich zweifle!</button>` : ''}</div>
     </div>`;
     const bz = el.querySelector('#btnZweifel');
     if (bz) bz.onclick = () => {
@@ -139,15 +139,15 @@ export function handEingabe(el, o) {
   const pick = new Set();
   let aktiv = true;
   el.innerHTML = `<div class="auswahl">
-    <div class="handkopf"><span>Wähle bis zu ${MAX_AUSWAHL} Lebensmittel (je 100 g)</span><b id="zaehler">0 / ${MAX_AUSWAHL}</b></div>
+    <div class="handkopf"><span>Bis zu ${MAX_AUSWAHL} Lebensmittel wählen (je 100 g)</span><b id="zaehler">0 / ${MAX_AUSWAHL}</b></div>
     <div class="hand">${o.hand.map((i, k) => `<button type="button" class="hk" data-k="${k}" aria-pressed="false">${lmKarte(i)}<i class="haken">✓</i></button>`).join('')}</div>
-    <div class="abgabe"><button class="big-btn" id="btnAb" disabled>Wähle Lebensmittel</button></div>
+    <div class="abgabe"><button class="big-btn" id="btnAb" disabled>Lebensmittel wählen</button></div>
   </div>`;
   const btn = el.querySelector('#btnAb'), zaehler = el.querySelector('#zaehler');
   const update = () => {
     zaehler.textContent = `${pick.size} / ${MAX_AUSWAHL}`;
     btn.disabled = !pick.size || !aktiv;
-    btn.textContent = pick.size ? (o.knopf || 'Abgeben ✓') : 'Wähle Lebensmittel';
+    btn.textContent = pick.size ? (o.knopf || 'Abgeben ✓') : 'Lebensmittel wählen';
     el.querySelectorAll('.hk').forEach(b => {
       const on = pick.has(Number(b.dataset.k));
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -210,7 +210,7 @@ export function bedarfAuswertung(bIdx, hand, pick, e, o = {}) {
   return `<div class="card ${cls} auswertung">
     <h2>${titel}</h2><p>${esc(satz)}</p>
     ${balken(e.sum, zielZ, { bereich: quali })}
-    <h3>Deine Auswahl (je 100 g)</h3>${kombiListe(pick, nw)}
+    <h3>Ihre Auswahl (je 100 g)</h3>${kombiListe(pick, nw)}
     <div class="beste ${bestGleich ? 'gleich' : ''}"><h3>${bestGleich ? 'Das war die beste Möglichkeit!' : 'Beste Möglichkeit mit diesen Karten'}</h3>
       ${bestGleich ? '' : `<p>${esc(kombiText(best.pick, nw))}</p>`}</div>
     ${o.extra || ''}
@@ -291,7 +291,7 @@ export function waageEingabe(el, o) {
 }
 // Ziel und eigene Mahlzeit nebeneinander, mit Unterschied (grün = fast genau)
 export function waageVergleich(ziel, werte) {
-  return `<table class="wvergleich"><thead><tr><th></th><th>Ziel</th><th>Du</th><th>Unterschied</th></tr></thead><tbody>${NAEHRWERTE.map(nw => {
+  return `<table class="wvergleich"><thead><tr><th></th><th>Ziel</th><th>Sie</th><th>Unterschied</th></tr></thead><tbody>${NAEHRWERTE.map(nw => {
     const d = werte[nw] - ziel[nw], boden = nw === 'kcal' ? WAAGE_BODEN.kcal : WAAGE_BODEN.g;
     const rel = Math.abs(d) / Math.max(ziel[nw], boden);
     const cls = rel < 0.05 ? 'gut' : rel < 0.2 ? 'mittel' : 'weit';

@@ -648,7 +648,7 @@ test('CPU im Finale Bedarf: CPU gibt nach ihrer Bedenkzeit ab, zwei CPUs gegen e
   assert.equal(room(R, T).final.names[2], 'CPU 2 (leicht)');
 });
 
-test('Vorname reicht; gleicher Name → „Bist du das?“, „Ja“ übernimmt den Eintrag', async () => {
+test('Vorname reicht; gleicher Name → „Sind Sie das?“, „Ja“ übernimmt den Eintrag', async () => {
   const R = makeRoom();
   const T = R.conn();
   await R.logic.open(T, { code: 'ABCDE', role: 'teacher', key: 'k'.repeat(20) });

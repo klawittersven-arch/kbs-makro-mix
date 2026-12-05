@@ -27,13 +27,13 @@ export const nwWahlKurz = (art, nw) => nw === 'mix'
 
 export const STUFEN = ['offen', 'verdeckt'];   // Spielart „Reihe“: Werte der Reihe sichtbar oder verdeckt
 export const STUFE_TEXT = {
-  offen: { name: 'Einfach', kurz: 'Die Werte der Karten in der Reihe sind sichtbar. Schätzen musst du nur die neue Karte.' },
+  offen: { name: 'Einfach', kurz: 'Die Werte der Karten in der Reihe sind sichtbar. Schätzen müssen Sie nur die neue Karte.' },
   verdeckt: { name: 'Schwer', kurz: 'Alle Werte bleiben verdeckt (wie am Tisch). Aufgedeckt wird erst bei der Auflösung.' },
 };
 export const ZEITEN = ['an', 'aus'];
 export const ZEIT_TEXT = {
   an: { name: 'Mit Zeitlimit', kurz: 'Im Finale: Reihe 30 Sekunden plus 3 Sekunden pro Karte der Reihe, Bedarf 2 Minuten. Getestet wird Wissen, nicht Tempo.' },
-  aus: { name: 'Ohne Zeitlimit', kurz: 'Im Finale wartet das Spiel, bis alle abgegeben haben. Hängt eine Runde, beendest du sie mit „Runde beenden“.' },
+  aus: { name: 'Ohne Zeitlimit', kurz: 'Im Finale wartet das Spiel, bis alle abgegeben haben. Hängt eine Runde, beenden Sie sie mit „Runde beenden“.' },
 };
 export const QUALI_MINUTEN = [2, 3, 5];
 export const FINAL_GROESSEN = [2, 3, 4];

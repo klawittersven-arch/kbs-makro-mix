@@ -46,7 +46,7 @@ async function reiheZug(p, richtig) {
   const info = await p.evaluate(() => ({
     neu: document.querySelector('.neukarte .lmgross b').textContent,
     reihe: [...document.querySelectorAll('.einordnen .reihe > .lm')].map(e => e.dataset.lm),
-    nw: (document.querySelector('#sText').textContent.match(/Ordne nach: (.*)$/) || [])[1],
+    nw: (document.querySelector('#sText').textContent.match(/Ordnen nach: (.*)$/) || [])[1],
   }));
   const nw = nwVonName(info.nw);
   if (!nw) throw new Error('Nährwert nicht erkannt: ' + info.nw);

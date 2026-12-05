@@ -180,7 +180,7 @@ try {
   await aylin.p.waitForSelector('.wvergleich');
   await shot(aylin.p, '88-handy-waage-ergebnis-aylin');
   const aylinText = await aylin.p.textContent('#spiel');
-  if (!/Deine Mahlzeit trifft die Zielwerte zu \d+ %/.test(aylinText)) throw new Error('Genauigkeit fehlt auf dem Handy');
+  if (!/Ihre Mahlzeit trifft die Zielwerte zu \d+ %/.test(aylinText)) throw new Error('Genauigkeit fehlt auf dem Handy');
   log('Runde 1: genau 10, +/− fast genau, Lösung und Punkte am Beamer ✓');
 
   // ---------------- Runde 2: einer gibt nicht ab → Lehrkraft beendet die Runde

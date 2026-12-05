@@ -35,17 +35,17 @@ function menu() {
   panel.innerHTML = `
     <div class="card">
       <h2>Makro-Mix üben</h2>
-      <p>Wie gut kennst du die Nährwerte unserer Lebensmittel? Alle Werte gelten je 100 g.</p>
+      <p>Wie gut kennen Sie die Nährwerte unserer Lebensmittel? Alle Werte gelten je 100 g.</p>
       <div class="settings">
         <div><div class="lbl">Spielart</div>${seg('art', SPIELARTEN.map(a => [a, ART_TEXT[a].name]), opt.art)}<p class="hint" style="margin-top:6px">${esc(ART_TEXT[opt.art].kurz)}</p></div>
         <div><div class="lbl">Nährwert</div>${seg('nw', NW_WAHL.map(n => [n, NW_WAHL_TEXT[n]]), opt.nw)}<p class="hint" style="margin-top:6px">${esc(nwWahlKurz(opt.art, opt.nw))}</p></div>
         ${opt.art === 'reihe' ? `<div><div class="lbl">Schwierigkeit</div>${seg('stufe', STUFEN.map(s => [s, STUFE_TEXT[s].name]), opt.stufe)}<p class="hint" style="margin-top:6px">${esc(STUFE_TEXT[opt.stufe].kurz)}</p></div>` : ''}
       </div>
-      <p class="hint">${rek ? `Dein Rekord mit diesen Einstellungen: <b>${esc(rekText(rek))}</b>` : 'Die Karten werden jedes Mal neu gemischt.'}</p>
+      <p class="hint">${rek ? `Ihr Rekord mit diesen Einstellungen: <b>${esc(rekText(rek))}</b>` : 'Die Karten werden jedes Mal neu gemischt.'}</p>
       <button class="big-btn" id="btnGo">Spielen</button>
       <button class="ghost-btn" id="btnLex">Alle Karten ansehen</button>
     </div>
-    <div class="card tipp"><h3>💡 Wusstest du?</h3><p>${esc(tipp())}</p></div>
+    <div class="card tipp"><h3>💡 Wussten Sie schon?</h3><p>${esc(tipp())}</p></div>
     <p class="foot">Klassenturnier mit Beamer: <a class="mehr" href="lehrer">Klassenmodus für Lehrkräfte</a><br>© 2026 Sven Klawitter · Karoline-Breitinger-Schule</p>`;
   panel.querySelectorAll('.seg').forEach(g => {
     g.querySelectorAll('button').forEach(b => b.onclick = () => {

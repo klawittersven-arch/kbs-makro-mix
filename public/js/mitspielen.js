@@ -32,7 +32,7 @@ function connect() {
     onStatus: s => {
       netdot.dataset.s = s;
       if (s === 'offline' && net.stopped) {
-        if (net.stopped === 'no-room') show('noroom', `<div class="card"><h2>Raum nicht gefunden</h2><p>Zum Code <b>${esc(code)}</b> gibt es gerade kein Spiel. Ist die Lehrer-Seite am Beamer geöffnet? Scanne den QR-Code noch einmal.</p><button class="big-btn" id="btnRetry">Nochmal versuchen</button></div>`, () => { $('#btnRetry').onclick = () => location.reload(); });
+        if (net.stopped === 'no-room') show('noroom', `<div class="card"><h2>Raum nicht gefunden</h2><p>Zum Code <b>${esc(code)}</b> gibt es gerade kein Spiel. Ist die Lehrer-Seite am Beamer geöffnet? Scannen Sie den QR-Code noch einmal.</p><button class="big-btn" id="btnRetry">Nochmal versuchen</button></div>`, () => { $('#btnRetry').onclick = () => location.reload(); });
         else if (net.stopped === 'ended') { stopQuali(); stopFinal(); show('ended', '<div class="card"><h2>Das Spiel ist beendet</h2><p>Die Lehrkraft hat die Sitzung geschlossen. Danke fürs Mitspielen!</p></div>'); }
       }
     },
@@ -46,7 +46,7 @@ function onMessage(m) {
   switch (m.t) {
     case 'you': you = m; update(); break;
     case 'q-ok': break;
-    case 'kicked': you = null; stopQuali(); stopFinal(); store('makro.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat deinen Namen entfernt. Du kannst dich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
+    case 'kicked': you = null; stopQuali(); stopFinal(); store('makro.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat Ihren Namen entfernt. Sie können sich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
     case 'adopt':   // dieses Handy übernimmt den vorhandenen Eintrag (gleicher Name, „Ja, das bin ich“)
       if (typeof m.pid === 'string' && /^[a-z0-9]{8,24}$/.test(m.pid)) { pid = m.pid; store('makro.pid', pid); if (netParams) netParams.pid = pid; }
       shown = '';
@@ -68,11 +68,11 @@ function show(key, html, after) {
   window.scrollTo(0, 0);
   after && after();
 }
-const tippKarte = () => `<div class="card tipp"><h3>💡 Wusstest du?</h3><p>${esc(tipp())}</p></div>`;
+const tippKarte = () => `<div class="card tipp"><h3>💡 Wussten Sie schon?</h3><p>${esc(tipp())}</p></div>`;
 function spielErklaerung(art, nw, stufe) {
-  if (art === 'waage') return `<b>Waage:</b> Am Beamer stehen die Zielwerte einer Mahlzeit: Kalorien, Fett, Kohlenhydrate und Eiweiß. Stelle mit den Schiebereglern ein, wie viel Gramm du von jedem Lebensmittel nimmst – so, dass alle vier Werte möglichst genau passen.${stufe === 'verdeckt' ? ' Die Nährwerte der Lebensmittel bleiben verdeckt.' : ''}`;
-  if (art === 'bedarf') return `<b>Bedarf:</b> Auf der Bedarfskarte steht eine Person und ein Zielwert (${esc(NW_WAHL_TEXT[nw] || '')}). Wähle aus 10 Lebensmitteln bis zu 5 aus (je 100 g). Komm so nah wie möglich an den Zielwert – aber nicht drüber!${kombiHinweis() ? ' ' + kombiHinweis() : ''}`;
-  return `<b>Reihe:</b> Ordne Lebensmittel nach ${nw === 'mix' ? 'dem Nährwert' : esc(NW[nw] ? NW[nw].name : '')} (je 100 g). Oben steht mehr, unten weniger. Tippe auf die Lücke, in die die neue Karte gehört.${stufe === 'verdeckt' ? ' Die Werte bleiben verdeckt.' : ''}`;
+  if (art === 'waage') return `<b>Waage:</b> Am Beamer stehen die Zielwerte einer Mahlzeit: Kalorien, Fett, Kohlenhydrate und Eiweiß. Stellen Sie mit den Schiebereglern ein, wie viel Gramm Sie von jedem Lebensmittel nehmen – so, dass alle vier Werte möglichst genau passen.${stufe === 'verdeckt' ? ' Die Nährwerte der Lebensmittel bleiben verdeckt.' : ''}`;
+  if (art === 'bedarf') return `<b>Bedarf:</b> Auf der Bedarfskarte steht eine Person und ein Zielwert (${esc(NW_WAHL_TEXT[nw] || '')}). Wählen Sie aus 10 Lebensmitteln bis zu 5 aus (je 100 g). Kommen Sie so nah wie möglich an den Zielwert – aber nicht drüber!${kombiHinweis() ? ' ' + kombiHinweis() : ''}`;
+  return `<b>Reihe:</b> Ordnen Sie Lebensmittel nach ${nw === 'mix' ? 'dem Nährwert' : esc(NW[nw] ? NW[nw].name : '')} (je 100 g). Oben steht mehr, unten weniger. Tippen Sie auf die Lücke, in die die neue Karte gehört.${stufe === 'verdeckt' ? ' Die Werte bleiben verdeckt.' : ''}`;
 }
 
 function update() {
@@ -92,7 +92,7 @@ function update() {
 function lobbyKarte(me) {
   const c = you.cfg || {};
   show('lobby:' + me.name + ':' + c.art + ':' + c.nw + ':' + c.stufe, `<div class="card"><p class="eyebrow">Hallo ${esc(me.name)}!</p><h2>Gleich geht’s los</h2>
-      <p>Warte, bis die Lehrkraft das Spiel startet. Alle spielen gleichzeitig auf dem eigenen Handy, die Auflösung kommt am Beamer.</p>
+      <p>Warten Sie, bis die Lehrkraft das Spiel startet. Alle spielen gleichzeitig auf dem eigenen Handy, die Auflösung kommt am Beamer.</p>
       <div class="waitdots"><i></i><i></i><i></i></div>
       <p>${spielErklaerung(c.art, c.nw, c.stufe)}</p>
       <button class="ghost-btn" id="btnLeave">Nicht ${esc(me.name)}? Namen ändern</button></div>${tippKarte()}`, () => {
@@ -108,14 +108,14 @@ function nameFrage(name) {
   const err = $('#joinErr'); if (err) err.hidden = true;
   const box = document.createElement('div');
   box.id = 'nameFrage'; box.className = 'namensfrage';
-  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Bist du das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
+  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Sind Sie das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
     <button type="button" class="big-btn" id="btnIchBins">Ja, das bin ich</button>
     <button type="button" class="ghost-btn" id="btnAndere">Nein, ich bin jemand anderes</button>`;
   form.insertBefore(box, form.querySelector('button[type="submit"]'));
   $('#btnIchBins').onclick = () => { box.remove(); send({ t: 'join', ...letzteEingabe, ask: true, confirm: true }); };
   $('#btnAndere').onclick = () => {
     box.remove();
-    if (err) { err.textContent = 'Dann ergänze bitte den ersten Buchstaben deines Nachnamens.'; err.hidden = false; }
+    if (err) { err.textContent = 'Dann ergänzen Sie bitte den ersten Buchstaben Ihres Nachnamens.'; err.hidden = false; }
     const i = $('#fInit'); if (i) i.focus();
   };
 }
@@ -125,7 +125,7 @@ function joinForm() {
   const last = store('makro.name') || {};
   show('join', `<div class="card">
     <h2>Mitspielen</h2>
-    <p>Gib deinen Vornamen und den ersten Buchstaben deines Nachnamens ein. Der Name erscheint am Beamer.</p>
+    <p>Geben Sie Ihren Vornamen und den ersten Buchstaben Ihres Nachnamens ein. Der Name erscheint am Beamer.</p>
     <form id="joinForm" class="settings" autocomplete="off">
       <div class="row">
         <div class="field grow"><label for="fFirst">Vorname</label><input id="fFirst" maxlength="16" required value="${esc(last.first || '')}" autocapitalize="words" enterkeyhint="next"></div>
@@ -174,7 +174,7 @@ function quali() {
   $('#sInfo').hidden = false;
   wachHalten(true);
   status('Qualifying', 'Gleich geht’s los', 'merken');
-  $('#spiel').innerHTML = `<div class="card"><p class="eyebrow">Qualifying · ${esc(ART_TEXT[qi.art].name)}</p><h2>Gleich geht’s los!</h2><p>${spielErklaerung(qi.art, qi.nw, qi.stufe)}</p><p class="hint">Es zählt dein bester Versuch. Lass dir Zeit zum Nachdenken: Getestet wird dein Wissen, nicht dein Tempo.</p></div>`;
+  $('#spiel').innerHTML = `<div class="card"><p class="eyebrow">Qualifying · ${esc(ART_TEXT[qi.art].name)}</p><h2>Gleich geht’s los!</h2><p>${spielErklaerung(qi.art, qi.nw, qi.stufe)}</p><p class="hint">Es zählt Ihr bester Versuch. Lassen Sie sich Zeit zum Nachdenken: Getestet wird Ihr Wissen, nicht Ihr Tempo.</p></div>`;
   // Gemeinsamer Start: Countdown bis zur Startzeit, Nachzügler bekommen 2 Sekunden
   const bis = Math.max(qi.startAt - serverNow(), Q.v > 0 ? 800 : 2000);
   const startLokal = performance.now() + bis;
@@ -256,14 +256,14 @@ function qualiErgebnis() {
   const art = qi ? qi.art : 'reihe';
   const key = 'qres:' + best.lvl + ':' + best.acc + ':' + me.rank + ':' + me.of + ':' + endstand;
   wachHalten(false);
-  const rank = endstand && me.rank > 0 ? `<div class="placebox">Platz ${me.rank} von ${me.of}</div>` : '<p class="hint">Gleich steht deine Platzierung fest …</p>';
+  const rank = endstand && me.rank > 0 ? `<div class="placebox">Platz ${me.rank} von ${me.of}</div>` : '<p class="hint">Gleich steht Ihre Platzierung fest …</p>';
   show(key, `<div class="card ${best.lvl ? 'good' : ''}">
       <p class="eyebrow">Qualifying</p>
       <h2>Zeit um!</h2>
       <div class="bigstat"><b>${best.lvl || 0}</b><span>${art === 'bedarf' ? `Bedarfskarten in Serie${best.lvl ? ` · Ø ${prozentText(best.acc)} des Zielwerts` : ''}` : (best.lvl === 1 ? 'Karte richtig eingeordnet' : 'Karten richtig eingeordnet')} (bester Versuch)</span></div>
       ${rank}
     </div>
-    <div class="card"><p>Die Besten kommen ins Finale am Beamer. Lass diese Seite offen.</p></div>${tippKarte()}`);
+    <div class="card"><p>Die Besten kommen ins Finale am Beamer. Lassen Sie diese Seite offen.</p></div>${tippKarte()}`);
 }
 
 function afterQuali() {
@@ -271,9 +271,9 @@ function afterQuali() {
   const art = qi ? qi.art : 'reihe';
   show('after:' + (me.q && me.q.lvl) + ':' + me.rank + ':' + chosen, `<div class="card ${chosen ? 'good' : ''}">
       <p class="eyebrow">Qualifying beendet</p>
-      <h2>${chosen ? 'Du bist im Finale! 🎉' : 'Gleich kommt das Finale'}</h2>
+      <h2>${chosen ? 'Sie sind im Finale! 🎉' : 'Gleich kommt das Finale'}</h2>
       <div class="bigstat"><b>${me.q ? me.q.lvl : 0}</b><span>${me.q && me.q.lvl ? esc(ergebnisText(art, me.q)) + ' · ' : ''}Platz ${me.rank || '–'} von ${me.of}</span></div>
-      <p>${chosen ? 'Lass diese Seite offen. Im Finale spielst du hier auf dem Handy, die Auflösung kommt am Beamer.' : 'Das Finale läuft am Beamer. Schau zu und rate mit!'}</p>
+      <p>${chosen ? 'Lassen Sie diese Seite offen. Im Finale spielen Sie hier auf dem Handy, die Auflösung kommt am Beamer.' : 'Das Finale läuft am Beamer. Schauen Sie zu und raten Sie mit!'}</p>
     </div>${tippKarte()}`);
 }
 
@@ -326,13 +326,13 @@ function eingabe(f) {
   const el = $('#spiel');
   const t0 = f.startAt;
   if (f.art === 'reihe') {
-    status(rundeText(f), `Ordne nach: ${NW[f.nw].name}`, 'tippen');
+    status(rundeText(f), `Ordnen nach: ${NW[f.nw].name}`, 'tippen');
     F.eingabe = reiheEingabe(el, {
       reihe: f.reihe, neu: f.neu, nw: f.nw, zeigen: f.stufe === 'offen',
       onAbgabe: gap => { send({ t: 'f-reihe', nr: f.nr, r: f.round, gap, ms: Math.max(0, Math.round(serverNow() - t0)) }); abgegeben(f); },
     });
   } else {
-    status(rundeText(f), 'Triff den Zielwert!', 'tippen');
+    status(rundeText(f), 'Zielwert treffen!', 'tippen');
     el.innerHTML = `<div class="bedarfspiel">${bedarfKarte(f.b, { cls: 'klein' })}<div id="handBox"></div></div>`;
     F.eingabe = handEingabe($('#handBox'), {
       hand: f.hand,
@@ -364,7 +364,7 @@ function abgegeben(f) {
 function finalWarten(f) {
   // z. B. nach dem Neuladen: Abgabe ist schon beim Server
   status(rundeText(f), 'Abgegeben ✓', 'tippen');
-  $('#spiel').innerHTML = `<div class="card"><h2>Abgegeben ✓</h2><p>Warte auf die anderen. Die Auflösung kommt am Beamer.</p><div class="waitdots"><i></i><i></i><i></i></div></div>`;
+  $('#spiel').innerHTML = `<div class="card"><h2>Abgegeben ✓</h2><p>Warten Sie auf die anderen. Die Auflösung kommt am Beamer.</p><div class="waitdots"><i></i><i></i><i></i></div></div>`;
 }
 
 // Zwischen zwei Runden: eigenes Ergebnis der letzten Runde, Stand, „Pause“
@@ -373,7 +373,7 @@ function zwischenstand(f) {
   let h = '';
   if (!L) {
     status(rundeText(f), 'Gleich geht’s los!', 'beamer');
-    h = `<div class="card"><p class="eyebrow">Finale${f.revanche ? ' · Revanche' : ''}</p><h2>Du bist im Finale!</h2><p>Mit dir spielen: <b>${namen(f)}</b>.</p><p>${spielErklaerung(f.art, f.art === 'reihe' ? f.nw : f.nwWahl, f.stufe)}</p>${f.art === 'bedarf' ? `<p>Wer am nächsten dran ist, ohne zu überschreiten, bekommt die Bedarfskarte. Wer zuerst <b>${f.sieg}</b> hat, gewinnt.</p>` : '<p>Wer falsch einordnet, scheidet aus. Liegen alle falsch, bleiben alle im Spiel.</p>'}</div>`;
+    h = `<div class="card"><p class="eyebrow">Finale${f.revanche ? ' · Revanche' : ''}</p><h2>Sie sind im Finale!</h2><p>Mit Ihnen spielen: <b>${namen(f)}</b>.</p><p>${spielErklaerung(f.art, f.art === 'reihe' ? f.nw : f.nwWahl, f.stufe)}</p>${f.art === 'bedarf' ? `<p>Wer am nächsten dran ist, ohne zu überschreiten, bekommt die Bedarfskarte. Wer zuerst <b>${f.sieg}</b> hat, gewinnt.</p>` : '<p>Wer falsch einordnet, scheidet aus. Liegen alle falsch, bleiben alle im Spiel.</p>'}</div>`;
   } else if (f.art === 'reihe') {
     const t = L.tipps.find(x => x.slot === f.slot);
     const ok = t && t.ok;
@@ -381,18 +381,18 @@ function zwischenstand(f) {
     const l = LM(L.neu);
     h = `<div class="card ${ok ? 'good' : ''}"><h2>${ok ? 'Richtig! ✓' : 'Falsch – aber alle lagen daneben'}</h2>
       <p><b>${esc(l.name)}</b> hat ${esc(proHundert(wert(l, f.nw), f.nw))}.${ok ? '' : ' Darum bleiben alle im Spiel.'}</p>
-      <div class="reihebox klein">${reiheAufloesung(L.reihe, L.neu, f.nw, t ? [{ gap: t.gap, name: 'Du' }] : [])}</div></div>`;
+      <div class="reihebox klein">${reiheAufloesung(L.reihe, L.neu, f.nw, t ? [{ gap: t.gap, name: 'Sie' }] : [])}</div></div>`;
   } else {
     const a = L.abgaben[f.slot], gewonnen = L.gewinner.includes(f.slot);
     const pick = (a.pick || []).map(k => L.hand[k]);
     const e = bewerte(L.hand, a.pick || [], L.b);
     status(rundeText(f), gewonnen ? 'Karte gewonnen!' : 'Diesmal nicht', gewonnen ? 'tippen' : 'beamer');
-    h = (gewonnen ? `<div class="card good"><h2>Du bekommst die Bedarfskarte! 🎉</h2></div>` : '') +
-      (pick.length ? bedarfAuswertung(L.b, L.hand, pick, e, { quali: false, gewonnen }) : `<div class="card"><h2>Keine Abgabe</h2><p>Diesmal hast du keine Lebensmittel abgegeben.</p></div>`);
+    h = (gewonnen ? `<div class="card good"><h2>Sie bekommen die Bedarfskarte! 🎉</h2></div>` : '') +
+      (pick.length ? bedarfAuswertung(L.b, L.hand, pick, e, { quali: false, gewonnen }) : `<div class="card"><h2>Keine Abgabe</h2><p>Diesmal haben Sie keine Lebensmittel abgegeben.</p></div>`);
     h += `<div class="card"><h3>Stand</h3><ol class="stand">${f.names.map((n, i) => ({ n, k: f.karten[i], i })).sort((x, y) => y.k - x.k).map(x => `<li class="${x.i === f.slot ? 'ich' : ''}"><b>${esc(x.n)}</b><span>${x.k} ${x.k === 1 ? 'Karte' : 'Karten'}</span></li>`).join('')}</ol></div>`;
   }
-  const fuss = f.paused ? '<div class="card"><h2>Pause</h2><p>Die Lehrkraft bespricht die Auflösung. Schau zum Beamer!</p></div>'
-    : `<div class="card"><p class="hint">Die nächste Runde beginnt gleich. Schau zum Beamer!</p></div>`;
+  const fuss = f.paused ? '<div class="card"><h2>Pause</h2><p>Die Lehrkraft bespricht die Auflösung. Schauen Sie zum Beamer!</p></div>'
+    : `<div class="card"><p class="hint">Die nächste Runde beginnt gleich. Schauen Sie zum Beamer!</p></div>`;
   el.innerHTML = h + fuss;
   el.scrollTop = 0;
 }
@@ -407,9 +407,9 @@ function finalAus(f) {
       <h2>Ausgeschieden</h2>
       <div class="placebox">Platz ${me.place} <small>· bei Karte ${me.out}</small></div>
       ${L && L.neu != null && t ? `<p><b>${esc(LM(L.neu).name)}</b> hat ${esc(proHundert(wert(LM(L.neu), f.nw), f.nw))} und gehört ${esc(lueckeText(sortiert(L.reihe, f.nw), richtigeLuecke(L.reihe, L.neu, f.nw), f.nw))}.</p>
-        ${t.gap < 0 ? '<p>Du hast nichts abgegeben (Zeit um oder Runde beendet).</p>' : ''}
-        <div class="reihebox klein">${reiheAufloesung(L.reihe, L.neu, f.nw, [{ gap: t.gap, name: 'Du' }])}</div>` : ''}
-      <p>Schau zum Beamer, wer gewinnt!</p></div>`);
+        ${t.gap < 0 ? '<p>Sie haben nichts abgegeben (Zeit um oder Runde beendet).</p>' : ''}
+        <div class="reihebox klein">${reiheAufloesung(L.reihe, L.neu, f.nw, [{ gap: t.gap, name: 'Sie' }])}</div>` : ''}
+      <p>Schauen Sie zum Beamer, wer gewinnt!</p></div>`);
 }
 
 function finalEnde(f) {
@@ -419,7 +419,7 @@ function finalEnde(f) {
   stopFinal(); wachHalten(false);
   const sieger = f.names[f.places.indexOf(1)] || '';
   show(key, `<div class="card ${win ? 'good' : ''}"><p class="eyebrow">Finale${f.revanche ? ' · Revanche' : ''}</p>
-      <h2>${win ? '🏆 Du hast gewonnen!' : `Platz ${place} 🎉`}</h2>
+      <h2>${win ? '🏆 Sie haben gewonnen!' : `Platz ${place} 🎉`}</h2>
       <p>${win ? 'Herzlichen Glückwunsch!' : `Stark gespielt! Sieg: <b>${esc(sieger)}</b>`}</p>
       ${f.art === 'bedarf' ? `<div class="bigstat"><b>${f.karten[f.slot]}</b><span>Bedarfskarten gesammelt</span></div>` : ''}
     </div>${tippKarte()}`);
@@ -432,7 +432,7 @@ function zuschauen(f) {
     return show('spec-podium:' + f.nr, `<div class="card good"><p class="eyebrow">Finale</p><h2>🏆 ${esc(list[0] ? list[0].n : '')} gewinnt!</h2>
       <ol class="stand">${list.map(x => `<li><b>${x.p}. ${esc(x.n)}</b></li>`).join('')}</ol></div>${tippKarte()}`);
   }
-  return show('spec:' + f.nr, `<div class="card"><p class="eyebrow">Finale</p><h2>Schau zum Beamer! 👀</h2><p>Gerade spielen <b>${namen(f)}</b> das Finale. Rate im Kopf mit!</p></div>${tippKarte()}`);
+  return show('spec:' + f.nr, `<div class="card"><p class="eyebrow">Finale</p><h2>Schauen Sie zum Beamer! 👀</h2><p>Gerade spielen <b>${namen(f)}</b> das Finale. Raten Sie im Kopf mit!</p></div>${tippKarte()}`);
 }
 
 // ---------------------------------------------------------------- Klassenrunde
@@ -464,7 +464,7 @@ function klasse() {
   zeitbalkenZeigen(false); zeitbalken(null);
   $('#sInfo').hidden = true;
   const titel = `Runde ${k.runde} <small>von ${k.runden} · Klassenrunde</small>`;
-  if (me.abgegeben) { status(titel, punkteText(me.p), 'tippen'); $('#spiel').innerHTML = '<div class="card"><h2>Abgegeben ✓</h2><p>Warte auf die anderen. Die Auflösung kommt am Beamer.</p><div class="waitdots"><i></i><i></i><i></i></div></div>'; return; }
+  if (me.abgegeben) { status(titel, punkteText(me.p), 'tippen'); $('#spiel').innerHTML = '<div class="card"><h2>Abgegeben ✓</h2><p>Warten Sie auf die anderen. Die Auflösung kommt am Beamer.</p><div class="waitdots"><i></i><i></i><i></i></div></div>'; return; }
   if (k.paused || serverNow() < k.startAt) {
     kZwischen(k);
     if (!k.paused) {
@@ -484,7 +484,7 @@ function kEingabe(k, titel) {
     status(titel, punkteText(k.me.p), 'tippen');
     K.eingabe = reiheEingabe(el, {
       reihe: k.reihe, neu: k.neu, nw: k.nw, zeigen: false, geordnet: true, zweifel: k.reihe.length >= 2,
-      rueck: `<div class="rueck info">Ordne nach <b>${esc(NW[k.nw].name)}</b>. Die Karte kommt dorthin, wo die Mehrheit sie hinlegt.${k.reihe.length >= 2 ? ' Steckt schon ein Fehler in der Reihe? Dann zweifle!' : ''}</div>`,
+      rueck: `<div class="rueck info">Ordnen Sie nach <b>${esc(NW[k.nw].name)}</b>. Die Karte kommt dorthin, wo die Mehrheit sie hinlegt.${k.reihe.length >= 2 ? ' Steckt schon ein Fehler in der Reihe? Dann zweifle!' : ''}</div>`,
       onAbgabe: gap => ab({ t: 'k-reihe', gap }),
       onZweifel: () => ab({ t: 'k-reihe', zweifel: true }),
     });
@@ -536,51 +536,51 @@ function kZwischen(k) {
   if (!L) {
     status(`Runde ${k.runde} <small>von ${k.runden} · Klassenrunde</small>`, 'Gleich geht’s los!', 'beamer');
     h = `<div class="card"><p class="eyebrow">Klassenrunde</p><h2>Alle spielen mit!</h2>${k.art === 'waage'
-      ? `<p>Jede Runde steht am Beamer eine Mahlzeit mit vier Zielwerten. Stelle mit den Schiebereglern ein, wie viel Gramm du von jedem Lebensmittel nimmst.</p>
+      ? `<p>Jede Runde steht am Beamer eine Mahlzeit mit vier Zielwerten. Stellen Sie mit den Schiebereglern ein, wie viel Gramm Sie von jedem Lebensmittel nehmen.</p>
          <p>Je genauer alle vier Werte passen, desto mehr Punkte: fast genau = <b>${PUNKTE.waageMax} Punkte</b>. ${k.deadline ? 'Wenn die Zeit um ist, wird abgegeben, was eingestellt ist.' : ''}</p>`
       : k.art === 'reihe'
-      ? `<p>Jede Runde kommt eine neue Karte. Du kannst sie <b>einordnen</b> oder <b>zweifeln</b>, wenn du glaubst, dass in der Reihe schon ein Fehler steckt.</p>
+      ? `<p>Jede Runde kommt eine neue Karte. Sie können sie <b>einordnen</b> oder <b>zweifeln</b>, wenn Sie glauben, dass in der Reihe schon ein Fehler steckt.</p>
          <p>Die Karte kommt dorthin, wo die <b>Mehrheit</b> sie hinlegt. Die Werte bleiben verdeckt, bis jemand zweifelt oder die Reihe voll ist.</p>`
-      : `<p>Jede Runde kommt eine Bedarfskarte. Wähle bis zu 5 Lebensmittel und komm dem Zielwert so nah wie möglich, ohne ihn zu überschreiten. ${kombiHinweis()}</p>`}</div>`;
+      : `<p>Jede Runde kommt eine Bedarfskarte. Wählen Sie bis zu 5 Lebensmittel und kommen Sie dem Zielwert so nah wie möglich, ohne ihn zu überschreiten. ${kombiHinweis()}</p>`}</div>`;
   } else if (k.art === 'reihe') {
     status(`Runde ${L.runde} <small>von ${k.runden} · Auflösung</small>`, punkteText(me.p), 'beamer');
     let txt = '', cls = '';
-    if (!z) txt = '<p>Du hast in dieser Runde nicht abgegeben.</p>';
-    else if (z.zweifel) { txt = `<p>Du hast gezweifelt: <b>${plusText(z.plus)}</b> ${Math.abs(z.plus) === 1 ? 'Punkt' : 'Punkte'}.</p>`; cls = z.plus > 0 ? 'good' : z.plus < 0 ? 'bad' : ''; }
-    else if (L.gap >= 0) txt = z.gap === L.gap ? '<p>Du hast die Karte dorthin gelegt, wo auch die Mehrheit sie hingelegt hat.</p>' : '<p>Die Mehrheit hat die Karte woanders hingelegt als du.</p>';
+    if (!z) txt = '<p>Sie haben in dieser Runde nicht abgegeben.</p>';
+    else if (z.zweifel) { txt = `<p>Sie haben gezweifelt: <b>${plusText(z.plus)}</b> ${Math.abs(z.plus) === 1 ? 'Punkt' : 'Punkte'}.</p>`; cls = z.plus > 0 ? 'good' : z.plus < 0 ? 'bad' : ''; }
+    else if (L.gap >= 0) txt = z.gap === L.gap ? '<p>Sie haben die Karte dorthin gelegt, wo auch die Mehrheit sie hingelegt hat.</p>' : '<p>Die Mehrheit hat die Karte woanders hingelegt als Sie.</p>';
     if (L.aufgedeckt) {
       const fehler = L.fehler.length > 0;
       const titel = L.aufgedeckt === 'zweifel' ? (L.zweifelRecht ? 'Zu Recht gezweifelt!' : 'Die Reihe war richtig!') : (fehler ? 'Aufgedeckt: Da war ein Fehler!' : 'Aufgedeckt: Alles richtig!');
-      const rp = z && z.reihePlus != null ? `<p>Fürs Einordnen in dieser Reihe bekommst du <b>${plusText(z.reihePlus)}</b>.</p>` : '';
+      const rp = z && z.reihePlus != null ? `<p>Fürs Einordnen in dieser Reihe bekommen Sie <b>${plusText(z.reihePlus)}</b>.</p>` : '';
       h = `<div class="card ${cls}"><h2>${esc(titel)}</h2>${txt}${rp}
         ${L.zweifler.length ? `<p class="hint">Gezweifelt haben ${L.zweifler.length}.</p>` : ''}
         <div class="reihebox klein">${reiheHtml(L.offen, L.nw, { geordnet: true, zeigen: true, luecken: false, karteCls: (i, pos) => L.fehler.includes(pos) || L.fehler.includes(pos - 1) ? 'falschrum' : '' })}</div>
         <p class="hint">Rot markierte Karten liegen falsch herum. Jetzt beginnt eine neue Reihe.</p></div>`;
     } else {
-      h = `<div class="card"><h2>Die Mehrheit hat entschieden</h2>${txt}<p class="hint">Ob die Reihe stimmt, siehst du erst, wenn jemand zweifelt oder die Reihe voll ist. Schau zum Beamer!</p></div>`;
+      h = `<div class="card"><h2>Die Mehrheit hat entschieden</h2>${txt}<p class="hint">Ob die Reihe stimmt, sehen Sie erst, wenn jemand zweifelt oder die Reihe voll ist. Schauen Sie zum Beamer!</p></div>`;
     }
   } else if (k.art === 'waage') {
     status(`Runde ${L.runde} <small>von ${k.runden} · Auflösung</small>`, punkteText(me.p), 'beamer');
-    if (!z) h = `<div class="card"><h2>Keine Abgabe</h2><p>Du hast in dieser Runde nichts abgegeben.</p><h3>So wäre es genau gegangen</h3>${waageTabelle(L.w, [{ titel: 'Lösung', g: L.w.rezept, cls: 'loesung' }], { zeigen: true })}</div>`;
+    if (!z) h = `<div class="card"><h2>Keine Abgabe</h2><p>Sie haben in dieser Runde nichts abgegeben.</p><h3>So wäre es genau gegangen</h3>${waageTabelle(L.w, [{ titel: 'Lösung', g: L.w.rezept, cls: 'loesung' }], { zeigen: true })}</div>`;
     else {
       const werte = waageWerte(L.w.lm, z.g), genau = Math.max(0, 100 - Math.round(z.abw / 10));
       h = `<div class="card ${z.plus >= 7 ? 'good' : ''}"><h2>${z.plus > 0 ? '+' + z.plus : '0'} ${z.plus === 1 ? 'Punkt' : 'Punkte'}</h2>
-        <p>Deine Mahlzeit trifft die Zielwerte zu <b>${genau} %</b>.${z.auto ? ' Die Zeit war um – abgegeben wurde, was eingestellt war.' : ''}</p>
+        <p>Ihre Mahlzeit trifft die Zielwerte zu <b>${genau} %</b>.${z.auto ? ' Die Zeit war um – abgegeben wurde, was eingestellt war.' : ''}</p>
         ${waageVergleich(L.w.ziel, werte)}
-        <h3>Deine Grammzahlen und die Lösung</h3>
-        ${waageTabelle(L.w, [{ titel: 'Du', g: z.g }, { titel: 'Lösung', g: L.w.rezept, cls: 'loesung' }], { zeigen: true })}</div>`;
+        <h3>Ihre Grammzahlen und die Lösung</h3>
+        ${waageTabelle(L.w, [{ titel: 'Sie', g: z.g }, { titel: 'Lösung', g: L.w.rezept, cls: 'loesung' }], { zeigen: true })}</div>`;
     }
   } else {
     status(`Runde ${L.runde} <small>von ${k.runden} · Auflösung</small>`, punkteText(me.p), 'beamer');
-    if (!z) h = '<div class="card"><h2>Keine Abgabe</h2><p>Du hast in dieser Runde nichts abgegeben.</p></div>';
+    if (!z) h = '<div class="card"><h2>Keine Abgabe</h2><p>Sie haben in dieser Runde nichts abgegeben.</p></div>';
     else {
       const pick = z.pick.map(i => L.hand[i]);
       const e = bewerte(L.hand, z.pick, L.b);
       h = `<div class="card ${z.plus > 0 ? 'good' : ''}"><h2>${plusText(z.plus)} ${Math.abs(z.plus) === 1 ? 'Punkt' : 'Punkte'}</h2></div>` + bedarfAuswertung(L.b, L.hand, pick, e, { quali: false, gewonnen: z.plus > 0 });
     }
   }
-  const fuss = k.paused ? '<div class="card"><h2>Pause</h2><p>Die Lehrkraft bespricht die Auflösung. Schau zum Beamer!</p></div>'
-    : L ? '<div class="card"><p class="hint">Die nächste Runde beginnt gleich. Schau zum Beamer!</p></div>' : '';
+  const fuss = k.paused ? '<div class="card"><h2>Pause</h2><p>Die Lehrkraft bespricht die Auflösung. Schauen Sie zum Beamer!</p></div>'
+    : L ? '<div class="card"><p class="hint">Die nächste Runde beginnt gleich. Schauen Sie zum Beamer!</p></div>' : '';
   el.innerHTML = stand + h + fuss;
   el.scrollTop = 0;
 }
@@ -591,15 +591,15 @@ function klasseEnde(k) {
   if (shown === key) return;
   stopKlasse(); wachHalten(false);
   show(key, `<div class="card ${me.platz === 1 ? 'good' : ''}"><p class="eyebrow">Klassenrunde vorbei</p>
-      <h2>${me.platz === 1 ? '🏆 Du hast gewonnen!' : `Platz ${me.platz} von ${me.von}`}</h2>
+      <h2>${me.platz === 1 ? '🏆 Sie haben gewonnen!' : `Platz ${me.platz} von ${me.von}`}</h2>
       <div class="bigstat"><b>${me.p}</b><span>${me.p === 1 ? 'Punkt' : 'Punkte'}</span></div>
       <ol class="stand">${k.top.map(x => `<li><b>${1 + k.top.filter(y => y.p > x.p).length}. ${esc(x.name)}</b><span>${punkteText(x.p)}</span></li>`).join('')}</ol>
-      <p>${k.art === 'waage' ? 'Schau zum Beamer!' : 'Schau zum Beamer: Vielleicht geht es gleich mit dem Finale weiter.'}</p></div>${tippKarte()}`);
+      <p>${k.art === 'waage' ? 'Schauen Sie zum Beamer!' : 'Schauen Sie zum Beamer: Vielleicht geht es gleich mit dem Finale weiter.'}</p></div>${tippKarte()}`);
 }
 
 // ---------------------------------------------------------------- Start
 if (!code) {
-  show('nocode', `<div class="card"><h2>Code eingeben</h2><p>Scanne den QR-Code am Beamer oder gib den Code ein, der dort oben rechts steht.</p>
+  show('nocode', `<div class="card"><h2>Code eingeben</h2><p>Scannen Sie den QR-Code am Beamer oder geben Sie den Code ein, der dort oben rechts steht.</p>
     <form id="codeForm" class="settings"><div class="field"><label for="fCode">Code</label><input id="fCode" maxlength="5" autocapitalize="characters" required></div><button class="big-btn">Weiter</button></form></div>`, () => {
     $('#codeForm').onsubmit = e => { e.preventDefault(); const c = $('#fCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length === 5) location.search = '?c=' + c; };
   });

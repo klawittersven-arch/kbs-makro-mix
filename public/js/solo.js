@@ -36,7 +36,7 @@ export class Solo {
   reiheKarte() {
     if (!this.aktiv) return;
     const { el, stufe } = this.o, nw = this.nw;
-    this.status(`Karte ${this.k} <small>von ${this.karten.length - 1} · Versuch ${this.v}</small>`, `Ordne nach: ${NW[nw].name}`);
+    this.status(`Karte ${this.k} <small>von ${this.karten.length - 1} · Versuch ${this.v}</small>`, `Ordnen nach: ${NW[nw].name}`);
     const neu = this.karten[this.k];
     this.eingabe = reiheEingabe(el, { reihe: this.reihe, neu, nw, zeigen: stufe === 'offen', rueck: this.rueck, onAbgabe: gap => this.reihePruefen(gap) });
     this.t0 = performance.now();
@@ -62,8 +62,8 @@ export class Solo {
     this.o.el.innerHTML = `<div class="card bad aufl">
       <h2>Leider falsch!</h2>
       <p><b>${esc(l.name)}</b> hat ${esc(proHundert(wert(l, nw), nw))} und gehört ${esc(lueckeText(sort, richtig, nw))}.</p>
-      <p class="hint">Grün: richtiger Platz. Rot: dein Tipp. ${this.lvl ? `In diesem Versuch hattest du ${this.lvl} ${this.lvl === 1 ? 'Karte' : 'Karten'} richtig.` : ''}</p>
-      <div class="reihebox klein">${reiheAufloesung(this.reihe, neu, nw, [{ gap, name: 'Dein Tipp' }])}</div>
+      <p class="hint">Grün: richtiger Platz. Rot: Ihr Tipp. ${this.lvl ? `In diesem Versuch hatten Sie ${this.lvl} ${this.lvl === 1 ? 'Karte' : 'Karten'} richtig.` : ''}</p>
+      <div class="reihebox klein">${reiheAufloesung(this.reihe, neu, nw, [{ gap, name: 'Ihr Tipp' }])}</div>
       <button class="big-btn" id="btnNeu" disabled>Neuer Versuch</button>
     </div>`;
     this.weiterKnopf('#btnNeu', () => this.versuch(this.v + 1));
@@ -73,7 +73,7 @@ export class Solo {
     this.status(`Geschafft! <small>Versuch ${this.v}</small>`, `${this.lvl} richtig`);
     this.o.el.innerHTML = `<div class="card good aufl">
       <h2>Super, alle ${this.lvl} Karten richtig!</h2>
-      <p>Hier die ganze Reihe mit allen Werten. Mit einem neuen Versuch kannst du noch schneller werden.</p>
+      <p>Hier die ganze Reihe mit allen Werten. Mit einem neuen Versuch können Sie noch schneller werden.</p>
       <div class="reihebox klein">${reiheAufloesung(this.reihe.slice(0, -1), this.reihe[this.reihe.length - 1], nw, [])}</div>
       <button class="big-btn" id="btnNeu" disabled>Neuer Versuch</button>
     </div>`;

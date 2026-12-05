@@ -86,7 +86,7 @@ function onMessage(m) {
       else if (m.why === 'final-players') toast('Bitte mindestens zwei Finalisten auswählen, davon mindestens eine Person (eine CPU kann Gegner sein).');
       else if (m.why === 'no-players') toast('Es hat sich noch niemand angemeldet.');
       else if (m.why === 'kick-finalist') toast('Finalisten können während des Finales nicht entfernt werden.');
-      else if (m.why === 'nur-klasse') toast('Die Waage gibt es nur als Klassenrunde (ohne Qualifying und Finale). Starte sie mit „Klassenrunde starten“ (K).');
+      else if (m.why === 'nur-klasse') toast('Die Waage gibt es nur als Klassenrunde (ohne Qualifying und Finale). Starten Sie sie mit „Klassenrunde starten“ (K).');
       break;
     case 'ended': room = null; screen = ''; break;
   }
@@ -140,14 +140,14 @@ function optionen(el, modus) {
     add('Lebensmittel', seg('Lebensmittel pro Mahlzeit', WAAGE_ANZAHL.map(n => [n, String(n)]), Number(cfg.zutaten), zutaten => neu({ zutaten })), WAAGE_ANZAHL_TEXT(Number(cfg.zutaten)));
     add('Schwierigkeit', seg('Schwierigkeit', STUFEN.map(st => [st, WAAGE_STUFE_TEXT[st].name]), cfg.stufe, stufe => neu({ stufe })), WAAGE_STUFE_TEXT[cfg.stufe].kurz);
     add('Zeitlimit', seg('Zeitlimit', ZEITEN.map(z => [z, ZEIT_TEXT[z].name]), cfg.zeit, zeit => neu({ zeit })),
-      cfg.zeit === 'an' ? `Sehr großzügig: ${Math.round(zeitLimit('waage', Number(cfg.zutaten)) / 1000)} Sekunden pro Mahlzeit. Bei Zeitende wird abgegeben, was eingestellt ist.` : 'Die Runde endet, wenn alle abgegeben haben. Hängt eine Runde, beendest du sie am Beamer.');
+      cfg.zeit === 'an' ? `Sehr großzügig: ${Math.round(zeitLimit('waage', Number(cfg.zutaten)) / 1000)} Sekunden pro Mahlzeit. Bei Zeitende wird abgegeben, was eingestellt ist.` : 'Die Runde endet, wenn alle abgegeben haben. Hängt eine Runde, beenden Sie sie am Beamer.');
     add('Klassenrunde', seg('Runden der Klassenrunde', WAAGE_RUNDEN.map(n => [n, n + ' Runden']), Number(cfg.wrunden), wrunden => neu({ wrunden })), 'Alle gleichzeitig, Auflösung am Beamer. Die Waage gibt es nur als Klassenrunde.');
     return;
   }
   add('Nährwert', seg('Nährwert', NW_WAHL.map(n => [n, NW_WAHL_TEXT[n]]), cfg.nw, nw => neu({ nw })), nwWahlKurz(cfg.art, cfg.nw), true);
   if (cfg.art === 'reihe') add('Schwierigkeit', seg('Schwierigkeit', STUFEN.map(s => [s, STUFE_TEXT[s].name]), cfg.stufe, stufe => neu({ stufe })), STUFE_TEXT[cfg.stufe].kurz + (modus === 'lobby' ? ' (Klassenrunde: immer verdeckt)' : ''));
   add('Zeitlimit', seg('Zeitlimit', ZEITEN.map(z => [z, ZEIT_TEXT[z].name]), cfg.zeit, zeit => neu({ zeit })),
-    modus === 'lobby' ? (cfg.zeit === 'an' ? 'Für Finale und Klassenrunde, sehr großzügig: Reihe 30 s + 3 s pro Karte, Bedarf 2 Min.' : 'Für Finale und Klassenrunde: Hängt eine Runde, beendest du sie am Beamer.') : ZEIT_TEXT[cfg.zeit].kurz);
+    modus === 'lobby' ? (cfg.zeit === 'an' ? 'Für Finale und Klassenrunde, sehr großzügig: Reihe 30 s + 3 s pro Karte, Bedarf 2 Min.' : 'Für Finale und Klassenrunde: Hängt eine Runde, beenden Sie sie am Beamer.') : ZEIT_TEXT[cfg.zeit].kurz);
   if (modus === 'lobby') {
     add('Qualifying', seg('Dauer des Qualifyings', QUALI_MINUTEN.map(m => [m, m + ' Min.']), Number(cfg.qmin), qmin => neu({ qmin })), 'Jede/r allein, der beste Versuch zählt. Die Besten kommen ins Finale.');
     add('Klassenrunde', seg('Runden der Klassenrunde', KLASSE_RUNDEN.map(n => [n, n + ' Runden']), Number(cfg.runden), runden => neu({ runden })), 'Alle gleichzeitig, Runde für Runde, Auflösung am Beamer.');
@@ -210,7 +210,7 @@ function lobby() {
   $('#nameCount').textContent = ps.length ? `Angemeldet: ${ps.length}` : 'Angemeldet';
   $('#names').classList.toggle('viele', ps.length > 12);
   $('#names').innerHTML = ps.length ? ps.map(p => `<span class="name ${p.online ? '' : 'off'} ${bekannt.has(p.pid) ? '' : 'neu'}">${esc(p.name)}<button class="x" data-pid="${esc(p.pid)}" title="${esc(p.name)} entfernen" aria-label="${esc(p.name)} entfernen">×</button></span>`).join('')
-    : '<p class="empty">Noch niemand da. Scannt den QR-Code und gebt euren Namen ein.</p>';
+    : '<p class="empty">Noch niemand da. Bitte den QR-Code scannen und den Namen eingeben.</p>';
   ps.forEach(p => bekannt.add(p.pid));
   $('#names').querySelectorAll('.x').forEach(b => { b.onclick = () => send({ t: 'kick', pid: b.dataset.pid }); });
   $('#btnStart').disabled = !ps.length || !SPIELARTEN.includes(cfg.art);
@@ -225,7 +225,7 @@ function startKlasse() {
 function startQuali() {
   Ton.init();
   if (!room || !room.players.length) return toast('Es hat sich noch niemand angemeldet.');
-  if (!SPIELARTEN.includes(cfg.art)) return toast('Die Waage gibt es nur als Klassenrunde. Starte sie mit „Klassenrunde starten“ (K).');
+  if (!SPIELARTEN.includes(cfg.art)) return toast('Die Waage gibt es nur als Klassenrunde. Starten Sie sie mit „Klassenrunde starten“ (K).');
   send({ t: 'quali-start', cfg });
 }
 
@@ -312,7 +312,7 @@ function setup() {
   if (screen !== 'setup') {
     screen = 'setup';
     view.innerHTML = `<div class="tpage">
-      <div class="thead"><div><h2>Finale</h2><p>Die Besten sind ausgewählt. Gespielt wird auf dem Handy, die Auflösung kommt am Beamer. Die Spielart kannst du fürs Finale noch ändern. Zu wenige da? Wähle als Gegner eine 🤖 CPU (leicht, mittel oder schwer).</p></div></div>
+      <div class="thead"><div><h2>Finale</h2><p>Die Besten sind ausgewählt. Gespielt wird auf dem Handy, die Auflösung kommt am Beamer. Die Spielart können Sie fürs Finale noch ändern. Zu wenige da? Wählen Sie als Gegner eine 🤖 CPU (leicht, mittel oder schwer).</p></div></div>
       <div class="tcard"><div class="slots" id="slots"></div></div>
       <div class="tcard"><div class="optgrid" id="opts"></div></div>
       <div class="ranks" id="ranks"></div>
@@ -478,10 +478,10 @@ function buehne(f) {
         <div class="neuspalte"><span class="eyebrow">Wohin gehört …</span>${lmGross(f.neu)}<p class="hint">Alle Finalisten ordnen jetzt auf dem Handy ein.</p></div>
         <div class="reihebox beamer">${reiheHtml(f.reihe, f.nw, { zeigen: f.stufe === 'offen', cls: f.reihe.length > 8 ? 'dicht' : '' })}</div></div>`;
     } else {
-      fstatus(rundeTitel(f), 'Triff den Zielwert!', 'tippen');
+      fstatus(rundeTitel(f), 'Zielwert treffen!', 'tippen');
       el.innerHTML = `<div class="bedarfbuehne">${bedarfKarte(f.b, { cls: 'gross' })}
         <div class="handbeamer">${f.hand.map(i => lmKarte(i)).join('')}</div>
-        <p class="hint">Bis zu 5 Lebensmittel (je 100 g). Rate mit: Welche Kombination passt am besten?</p></div>`;
+        <p class="hint">Bis zu 5 Lebensmittel (je 100 g). Raten Sie mit: Welche Kombination passt am besten?</p></div>`;
     }
     // CPU: Ist ihre Bedenkzeit um, gibt der Beamer dem Server Bescheid (sie antwortet sonst, sobald alle Menschen abgegeben haben)
     (f.cpuAt || []).forEach(t => { if (t) at(() => send({ t: 'cpu', nr: f.nr, r: f.round }), t + 150); });
@@ -749,10 +749,10 @@ function kBuehne(k) {
     kStatus(titel(k.runde), 'Gleich geht’s los!', 'beamer');
     el.innerHTML = `<div class="tcard intro"><h2>Klassenrunde</h2>${k.art === 'waage'
       ? `<p>Jede Runde steht hier eine Mahlzeit mit vier Zielwerten: <b>Kalorien, Fett, Kohlenhydrate und Eiweiß</b>.</p>
-         <p>Auf dem Handy stellt ihr mit Schiebereglern ein, wie viel Gramm ihr von ${k.zutaten === 1 ? 'dem Lebensmittel' : `jedem der ${k.zutaten} Lebensmittel`} nehmt. Ziel: Alle vier Werte möglichst genau treffen.${k.stufe === 'offen' ? ' Die Nährwerte je 100 g stehen dabei.' : ' Die Nährwerte bleiben verdeckt – ihr müsst sie wissen oder schätzen.'}</p>
+         <p>Auf dem Handy stellen Sie mit Schiebereglern ein, wie viel Gramm Sie von ${k.zutaten === 1 ? 'dem Lebensmittel' : `jedem der ${k.zutaten} Lebensmittel`} nehmen. Ziel: Alle vier Werte möglichst genau treffen.${k.stufe === 'offen' ? ' Die Nährwerte je 100 g stehen dabei.' : ' Die Nährwerte bleiben verdeckt – Sie müssen sie wissen oder schätzen.'}</p>
          <p>Fast genau (weniger als ${PUNKTE.waageProzent} % daneben) = <b>${PUNKTE.waageMax} Punkte</b>, je ${PUNKTE.waageProzent} % mehr Abweichung ein Punkt weniger.${k.deadline ? ' Wenn die Zeit um ist, wird abgegeben, was eingestellt ist.' : ''}</p>`
       : k.art === 'reihe'
-      ? `<p>Jede Runde kommt eine neue Karte. Ihr habt zwei Möglichkeiten: <b>einordnen</b> oder <b>zweifeln</b>.</p>
+      ? `<p>Jede Runde kommt eine neue Karte. Sie haben zwei Möglichkeiten: <b>einordnen</b> oder <b>zweifeln</b>.</p>
          <p>Die Karte kommt dorthin, wo die <b>Mehrheit</b> sie hinlegt – auch wenn das falsch ist. Die Werte bleiben verdeckt.</p>
          <p>Wer glaubt, dass in der Reihe ein Fehler steckt, <b>zweifelt</b>. Dann wird aufgedeckt: Fehler gefunden = <b>+${PUNKTE.zweifelRichtig}</b>, Reihe war richtig = <b>${PUNKTE.zweifelFalsch}</b>. Danach beginnt eine neue Reihe.</p>
          <p>Jede richtig eingeordnete Karte bringt <b>+${PUNKTE.richtig}</b> – gutgeschrieben, wenn die Reihe aufgedeckt wird.</p>`
@@ -782,18 +782,18 @@ function kBuehne(k) {
       kStatus(titel(k.runde), 'Einordnen oder zweifeln?', 'tippen');
       el.innerHTML = `<div class="reihebuehne">
         <div class="neuspalte"><span class="eyebrow">Wohin gehört …</span>${lmGross(k.neu)}
-          <p class="hint">Auf dem Handy einordnen – oder zweifeln, wenn ihr glaubt, dass in der Reihe schon ein Fehler steckt.</p>
+          <p class="hint">Auf dem Handy einordnen – oder zweifeln, wenn Sie glauben, dass in der Reihe schon ein Fehler steckt.</p>
           <p class="hint">Reihe ${k.reiheNr} · Karte ${k.kPos} von ${k.kLen}</p></div>
         <div class="reihebox beamer">${reiheHtml(k.reihe, k.nw, { geordnet: true, zeigen: false, cls: k.reihe.length > 8 ? 'dicht' : '' })}</div></div>`;
     } else if (k.art === 'waage') {
-      kStatus(titel(k.runde), 'Stellt die Grammzahlen ein!', 'tippen');
+      kStatus(titel(k.runde), 'Grammzahlen einstellen!', 'tippen');
       const w = k.w, offen = k.stufe === 'offen';
       el.innerHTML = `<div class="waagebuehne">
         <div class="wzielbox"><span class="eyebrow">Diese Mahlzeit soll haben</span>${waageZiel(w.ziel, { cls: 'gross' })}</div>
         <div class="wlms n${w.lm.length}">${w.lm.map(i => waageLm(i, { zeigen: offen, cls: 'gross' })).join('')}</div>
-        <p class="hint">Auf dem Handy für ${w.lm.length === 1 ? 'das Lebensmittel' : 'jedes Lebensmittel'} die Grammzahl einstellen.${offen ? ' Die Werte gelten je 100 g.' : ' Die Nährwerte müsst ihr wissen oder schätzen.'}</p></div>`;
+        <p class="hint">Auf dem Handy für ${w.lm.length === 1 ? 'das Lebensmittel' : 'jedes Lebensmittel'} die Grammzahl einstellen.${offen ? ' Die Werte gelten je 100 g.' : ' Die Nährwerte müssen Sie wissen oder schätzen.'}</p></div>`;
     } else {
-      kStatus(titel(k.runde), 'Triff den Zielwert!', 'tippen');
+      kStatus(titel(k.runde), 'Zielwert treffen!', 'tippen');
       el.innerHTML = `<div class="bedarfbuehne">${bedarfKarte(k.b, { cls: 'gross' })}
         <div class="handbeamer">${k.hand.map(i => lmKarte(i)).join('')}</div>
         <p class="hint">Bis zu 5 Lebensmittel (je 100 g) auf dem Handy auswählen.</p></div>`;
@@ -872,7 +872,7 @@ function kBedarfAufl(L) {
   return `<div class="bedarfbuehne aufl">
     <div class="bkzeile">${bedarfKarte(L.b)}<div class="beste"><h3>Beste Möglichkeit</h3><p>${esc(kombiText(L.beste.pick, nw))}</p><p class="hint" id="naechste"></p></div></div>
     <div class="kstat">
-      <div class="tcard"><h3>So habt ihr abgeschnitten (${L.anzahl} Abgaben)</h3>
+      <div class="tcard"><h3>So haben Sie abgeschnitten (${L.anzahl} Abgaben)</h3>
         <div class="verteilung">${zeilen.map(([key, text, cls]) => `<div class="vz ${cls}"><span>${esc(text)}</span><i><b style="width:${Math.round(v[key] / ges * 100)}%"></b></i><em>${v[key]}</em></div>`).join('')}</div></div>
       <div class="tcard"><h3>So oft gewählt <small>Werte je 100 g · ✓ = in der besten Kombination</small></h3>
         <div class="haeufig">${haeufig.map(x => `<div class="hz ${x.best ? 'best' : ''}"><span class="lexbild">${bild(LM(x.i).bild)}</span><span class="hzn">${esc(LM(x.i).name)} <small>${esc(mitEinheit(wert(LM(x.i), nw), nw))}</small></span><i><b style="width:${Math.round(x.n / maxH * 100)}%"></b></i><em>${x.n}${x.best ? ' ✓' : ''}</em></div>`).join('')}</div></div>
@@ -891,7 +891,7 @@ function kWaageAufl(L, k) {
       <div class="tcard"><h3>So wäre es genau gegangen</h3>
         ${waageZiel(w.ziel)}
         ${waageTabelle(w, spalten, { zeigen: true })}
-        <p class="hint">Werte je 100 g.${L.schnitt ? ' „Klasse Ø“ = Durchschnitt eurer Grammzahlen.' : ''}</p>
+        <p class="hint">Werte je 100 g.${L.schnitt ? ' „Klasse Ø“ = Durchschnitt Ihrer Grammzahlen.' : ''}</p>
         <p class="hint" id="naechste"></p></div>
       <div class="tcard"><h3>Punkte in dieser Runde <small>${L.anzahl} ${L.anzahl === 1 ? 'Abgabe' : 'Abgaben'}</small></h3>
         ${L.anzahl ? `<div class="wpunkte">${liste.map(x => `<span class="wp ${cls(x.plus)}"><b>${x.plus}</b>${esc(x.name)}</span>`).join('')}${L.liste.length > zeigeMax ? `<span class="wp mehr">… und ${L.liste.length - zeigeMax} weitere</span>` : ''}</div>`
