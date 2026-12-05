@@ -613,3 +613,7 @@ body.beamer .chip{font-size:.72em}
   .wbtn{width:40px;height:40px}
   .wziel.klein .wz b{font-size:1.15em}
 }
+/* Gleicher Name schon im Spiel: „Bist du das?“ */
+.namensfrage{margin:12px 0;padding:12px 14px;border:2px solid var(--line,#888);border-radius:12px;background:rgba(255,255,255,.05)}
+.namensfrage p{margin:0 0 8px}
+.namensfrage .big-btn,.namensfrage .ghost-btn{display:block;width:100%;margin-top:8px}

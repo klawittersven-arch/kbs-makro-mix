@@ -13,6 +13,7 @@ const params = new URLSearchParams(location.search);
 let code = (params.get('c') || params.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 let pid = store('makro.pid');
 if (!pid || !/^[a-z0-9]{8,24}$/.test(pid)) { pid = randomId(16); store('makro.pid', pid); }
+let netParams = null;   // „Ja, das bin ich“: wird auf die Kennung des vorhandenen Eintrags umgestellt
 
 let net = null, you = null, shown = '';
 let Q = null;   // laufendes Qualifying
@@ -26,7 +27,7 @@ Ton.an = false;
 const serverNow = () => net ? net.serverNow() : Date.now();
 function connect() {
   net = KNet({
-    code, params: { role: 'player', pid },
+    code, params: (netParams = { role: 'player', pid }),
     onMessage,
     onStatus: s => {
       netdot.dataset.s = s;
@@ -46,8 +47,13 @@ function onMessage(m) {
     case 'you': you = m; update(); break;
     case 'q-ok': break;
     case 'kicked': you = null; stopQuali(); stopFinal(); store('makro.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat deinen Namen entfernt. Du kannst dich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
+    case 'adopt':   // dieses Handy übernimmt den vorhandenen Eintrag (gleicher Name, „Ja, das bin ich“)
+      if (typeof m.pid === 'string' && /^[a-z0-9]{8,24}$/.test(m.pid)) { pid = m.pid; store('makro.pid', pid); if (netParams) netParams.pid = pid; }
+      shown = '';
+      break;
     case 'error':
       if (m.why === 'bad-name') { const e = $('#joinErr'); if (e) { e.textContent = 'Bitte einen Vornamen (nur Buchstaben) und den ersten Buchstaben des Nachnamens eingeben.'; e.hidden = false; } }
+      else if (m.why === 'name-taken') nameFrage(m.name);
       else if (m.why === 'full') toast('Das Spiel ist voll (60 Personen).');
       break;
   }
@@ -94,6 +100,26 @@ function lobbyKarte(me) {
   });
 }
 
+// Den Namen gibt es schon: dieselbe Person (anderes Handy, anderer Browser) – oder jemand anderes?
+let letzteEingabe = null;
+function nameFrage(name) {
+  const form = $('#joinForm'); if (!form || !letzteEingabe) return;
+  const alt = $('#nameFrage'); if (alt) alt.remove();
+  const err = $('#joinErr'); if (err) err.hidden = true;
+  const box = document.createElement('div');
+  box.id = 'nameFrage'; box.className = 'namensfrage';
+  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Bist du das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
+    <button type="button" class="big-btn" id="btnIchBins">Ja, das bin ich</button>
+    <button type="button" class="ghost-btn" id="btnAndere">Nein, ich bin jemand anderes</button>`;
+  form.insertBefore(box, form.querySelector('button[type="submit"]'));
+  $('#btnIchBins').onclick = () => { box.remove(); send({ t: 'join', ...letzteEingabe, ask: true, confirm: true }); };
+  $('#btnAndere').onclick = () => {
+    box.remove();
+    if (err) { err.textContent = 'Dann ergänze bitte den ersten Buchstaben deines Nachnamens.'; err.hidden = false; }
+    const i = $('#fInit'); if (i) i.focus();
+  };
+}
+
 function joinForm() {
   if (shown === 'join') return;
   const last = store('makro.name') || {};
@@ -103,7 +129,7 @@ function joinForm() {
     <form id="joinForm" class="settings" autocomplete="off">
       <div class="row">
         <div class="field grow"><label for="fFirst">Vorname</label><input id="fFirst" maxlength="16" required value="${esc(last.first || '')}" autocapitalize="words" enterkeyhint="next"></div>
-        <div class="field initial"><label for="fInit">Nachname</label><input id="fInit" maxlength="1" required value="${esc(last.initial || '')}" autocapitalize="characters" enterkeyhint="go" aria-label="Erster Buchstabe des Nachnamens"></div>
+        <div class="field initial"><label for="fInit">Nachname</label><input id="fInit" maxlength="1" value="${esc(last.initial || '')}" autocapitalize="characters" enterkeyhint="go" aria-label="Erster Buchstabe des Nachnamens"></div>
       </div>
       <p class="err" id="joinErr" hidden></p>
       <button class="big-btn" type="submit">Mitspielen</button>
@@ -114,7 +140,8 @@ function joinForm() {
       e.preventDefault();
       const first = f.value.trim(), initial = i.value.trim();
       store('makro.name', { first, initial });
-      send({ t: 'join', first, initial });
+      letzteEingabe = { first, initial };
+      send({ t: 'join', first, initial, ask: true });
     };
   });
 }

@@ -20,9 +20,11 @@ export function cleanName(first, initial) {
   first = String(first || '').trim().replace(/\s+/g, ' ');
   initial = String(initial || '').trim();
   if (!NAME_RE.test(first)) return null;
-  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ]$/.test(initial)) return null;
+  // Anfangsbuchstabe des Nachnamens ist freiwillig (nötig nur, wenn es den Vornamen schon gibt)
+  if (initial && !/^[A-Za-zÀ-ÖØ-öø-ÿ]$/.test(initial)) return null;
+  if (!initial && first.length < 2) return null;
   const cap = s => s.charAt(0).toLocaleUpperCase('de-DE') + s.slice(1);
-  return cap(first) + ' ' + initial.toLocaleUpperCase('de-DE') + '.';
+  return cap(first) + (initial ? ' ' + initial.toLocaleUpperCase('de-DE') + '.' : '');
 }
 const int = (v, lo, hi, def) => {
   v = Number(v);
@@ -392,6 +394,17 @@ export class RoomLogic {
         const name = cleanName(msg.first, msg.initial);
         if (!name) return conn.send({ t: 'error', why: 'bad-name' });
         let p = s.players[pid];
+        // Gleicher Name schon im Spiel (anderes Handy, anderer Browser …)? Neue Handy-Seiten (ask) fragen nach:
+        // „Bist du das?“ – Ja (confirm) → dieses Handy übernimmt den vorhandenen Eintrag samt Stand.
+        // Ältere Handy-Seiten ohne ask bekommen wie bisher einen eigenen Eintrag („Anna K. 2“).
+        const klein = name.toLocaleLowerCase('de-DE');
+        const gleich = !p && msg.ask === true ? Object.keys(s.players).find(x => s.players[x].name.toLocaleLowerCase('de-DE') === klein) : null;
+        if (gleich && msg.confirm !== true) return conn.send({ t: 'error', why: 'name-taken', name: s.players[gleich].name });
+        if (gleich) {
+          pid = gleich; p = s.players[pid];
+          this.io.setMeta(conn, { ...(conn.meta || {}), role: 'player', pid });
+          conn.send({ t: 'adopt', pid });
+        }
         if (!p) {
           if (s.order.length >= MAX_PLAYERS) return conn.send({ t: 'error', why: 'full' });
           let shown = name, n = 2;
